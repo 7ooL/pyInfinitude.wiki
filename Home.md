@@ -1,0 +1,24 @@
+Example logging.ini file
+
+    [loggers]
+    keys=root
+
+    [handlers]
+    keys=consoleHandler
+
+    [formatters]
+    keys=simpleFormatter
+
+    [logger_root]
+    level=DEBUG
+    handlers=consoleHandler
+
+    [handler_consoleHandler]
+    class=StreamHandler
+    level=DEBUG
+    formatter=simpleFormatter
+    args=(sys.stdout,)
+
+    [formatter_simpleFormatter]
+    format=%(asctime)s-%(levelname)s:%(filename)s.%(funcName)s: %(message)s
+    datefmt=%a %H:%M:%S
